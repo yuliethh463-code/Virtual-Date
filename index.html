@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Una invitación especial, solo para ti." />
+  <title>Una invitación especial</title>
+
+  <!-- Google Fonts: cursiva elegante + serif limpia -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ───────────────────────────────────────────
+       PANTALLA 0 — SOBRE CERRADO
+  ─────────────────────────────────────────────── -->
+  <div id="scene-envelope" class="scene active">
+    <div class="envelope-wrapper">
+      <div id="envelope" class="envelope" role="button" tabindex="0"
+           aria-label="Toca el sobre para abrirlo">
+
+        <!-- Solapa superior (animada) -->
+        <div class="envelope-flap"></div>
+
+        <!-- Cuerpo del sobre -->
+        <div class="envelope-body">
+          <!-- Pliegues decorativos en V -->
+          <div class="envelope-fold left"></div>
+          <div class="envelope-fold right"></div>
+
+          <!-- Lacre / sello -->
+          <div class="wax-seal">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+              <!-- Círculo exterior del lacre -->
+              <circle cx="30" cy="30" r="28" fill="#8B2635" stroke="#6B1A27" stroke-width="1.5"/>
+              <!-- Patrón interior -->
+              <circle cx="30" cy="30" r="21" fill="none" stroke="#D4A0A8" stroke-width="0.8"
+                      stroke-dasharray="3 2"/>
+              <!-- Flor de lis / corazón simplificado -->
+              <path d="M30 20 C30 20 24 24 24 29 C24 33 27 35 30 35
+                       C33 35 36 33 36 29 C36 24 30 20 30 20Z"
+                    fill="none" stroke="#FDF6EC" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M26 26 C24 23 20 23 20 27 C20 31 26 34 30 37
+                       C34 34 40 31 40 27 C40 23 36 23 34 26"
+                    fill="none" stroke="#FDF6EC" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Pista de interacción -->
+      <p class="envelope-hint" id="envelope-hint">
+        Toca para abrir
+        <span class="hint-arrow">↓</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────
+       PANTALLA 1 — INVITACIÓN PRINCIPAL
+  ─────────────────────────────────────────────── -->
+  <div id="scene-invite" class="scene card">
+    <div class="card-inner">
+      <div class="card-ornament top"></div>
+
+      <!-- ===== EDITA AQUÍ: nombre de la persona ===== -->
+      <p class="subtitle-text">Hola, <em>Sofía</em>.</p>
+      <p class="body-text">Estás cordialmente invitada a...</p>
+
+      <!-- ===== EDITA AQUÍ: título de la cita ===== -->
+      <h1 class="script-title">Una cita<br/>conmigo</h1>
+
+      <!-- Ilustración SVG: mesa puesta para dos -->
+      <div class="illustration" aria-hidden="true">
+        <svg id="svg-table" viewBox="0 0 240 180" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- Silla izquierda -->
+          <rect x="18" y="90" width="50" height="5" rx="2.5"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <rect x="28" y="95" width="30" height="40" rx="3"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <line x1="28" y1="135" x2="23" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="58" y1="135" x2="63" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="18" y="65" width="50" height="28" rx="4"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <line x1="18" y1="78" x2="68" y2="78" stroke="#8B2635" stroke-width="1" stroke-dasharray="3 2"/>
+
+          <!-- Silla derecha -->
+          <rect x="172" y="90" width="50" height="5" rx="2.5"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <rect x="182" y="95" width="30" height="40" rx="3"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <line x1="182" y1="135" x2="177" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="212" y1="135" x2="217" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="172" y="65" width="50" height="28" rx="4"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <line x1="172" y1="78" x2="222" y2="78" stroke="#8B2635" stroke-width="1" stroke-dasharray="3 2"/>
+
+          <!-- Mesa -->
+          <rect x="68" y="90" width="104" height="6" rx="3"
+                stroke="#8B2635" stroke-width="1.5"/>
+          <line x1="88" y1="96" x2="82" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="152" y1="96" x2="158" y2="155" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- Mantel punteado -->
+          <rect x="72" y="86" width="96" height="8" rx="2"
+                fill="none" stroke="#C9889A" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+          <!-- Plato izquierdo -->
+          <circle cx="99" cy="80" r="11" stroke="#8B2635" stroke-width="1.2"/>
+          <circle cx="99" cy="80" r="7" stroke="#8B2635" stroke-width="0.8"/>
+
+          <!-- Plato derecho -->
+          <circle cx="141" cy="80" r="11" stroke="#8B2635" stroke-width="1.2"/>
+          <circle cx="141" cy="80" r="7" stroke="#8B2635" stroke-width="0.8"/>
+
+          <!-- Copa izquierda -->
+          <path d="M88 62 L94 75 L82 75 Z" stroke="#8B2635" stroke-width="1.2"
+                stroke-linejoin="round" fill="none"/>
+          <line x1="88" y1="75" x2="88" y2="83" stroke="#8B2635" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="83" y1="83" x2="93" y2="83" stroke="#8B2635" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Copa derecha -->
+          <path d="M152 62 L158 75 L146 75 Z" stroke="#8B2635" stroke-width="1.2"
+                stroke-linejoin="round" fill="none"/>
+          <line x1="152" y1="75" x2="152" y2="83" stroke="#8B2635" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="147" y1="83" x2="157" y2="83" stroke="#8B2635" stroke-width="1.2" stroke-linecap="round"/>
+
+          <!-- Vela central -->
+          <rect x="117" y="65" width="6" height="20" rx="1"
+                stroke="#8B2635" stroke-width="1.2" fill="none"/>
+          <path d="M120 62 C120 62 122 58 120 55 C118 58 120 62 120 62Z"
+                fill="#C9889A" stroke="#8B2635" stroke-width="0.8"/>
+
+          <!-- Tenedores y cuchillos decorativos -->
+          <line x1="108" y1="71" x2="108" y2="88" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="111" y1="71" x2="111" y2="88" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="129" y1="71" x2="129" y2="88" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="132" y1="71" x2="132" y2="88" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+
+          <!-- Florcitas decorativas -->
+          <circle cx="120" cy="45" r="2" fill="#C9889A"/>
+          <circle cx="115" cy="43" r="1.5" fill="#C9889A" opacity="0.6"/>
+          <circle cx="125" cy="43" r="1.5" fill="#C9889A" opacity="0.6"/>
+        </svg>
+      </div>
+
+      <p class="body-text accent-text">Tienes dos opciones. Elige una.</p>
+
+      <!-- Botones Sí / No -->
+      <div class="choice-buttons">
+        <button id="btn-yes-1" class="btn-circle btn-yes" aria-label="Sí, acepto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+        <button id="btn-no-1" class="btn-circle btn-no" aria-label="No">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="card-ornament bottom"></div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────
+       PANTALLA 2 — ¿POR QUÉ NO?
+  ─────────────────────────────────────────────── -->
+  <div id="scene-no" class="scene card">
+    <div class="card-inner">
+      <div class="card-ornament top"></div>
+
+      <h2 class="script-title">¿Por qué no?</h2>
+
+      <!-- Ilustración SVG: gatito llorando (line-art) -->
+      <div class="illustration" aria-hidden="true">
+        <svg id="svg-cat" viewBox="0 0 180 180" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- Cuerpo del gatito -->
+          <ellipse cx="90" cy="130" rx="38" ry="32" stroke="#8B2635" stroke-width="1.5"/>
+
+          <!-- Cabeza -->
+          <ellipse cx="90" cy="85" rx="34" ry="30" stroke="#8B2635" stroke-width="1.5"/>
+
+          <!-- Orejas -->
+          <polygon points="60,68 52,48 72,60" stroke="#8B2635" stroke-width="1.5"
+                   fill="none" stroke-linejoin="round"/>
+          <polygon points="120,68 128,48 108,60" stroke="#8B2635" stroke-width="1.5"
+                   fill="none" stroke-linejoin="round"/>
+          <!-- Interior orejas -->
+          <polygon points="62,65 57,52 70,61" stroke="#C9889A" stroke-width="0.8"
+                   fill="none" stroke-linejoin="round"/>
+          <polygon points="118,65 123,52 110,61" stroke="#C9889A" stroke-width="0.8"
+                   fill="none" stroke-linejoin="round"/>
+
+          <!-- Ojos llorosos (arcos hacia abajo = llorando) -->
+          <path d="M76 80 Q80 85 84 80" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M96 80 Q100 85 104 80" stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- Lágrimas -->
+          <path d="M80 85 Q79 90 80 95 Q81 100 80 105" stroke="#8BAABF"
+                stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M100 85 Q101 90 100 95 Q99 100 100 105" stroke="#8BAABF"
+                stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Gotitas de lágrimas -->
+          <ellipse cx="80" cy="107" rx="2" ry="3" fill="#8BAABF" opacity="0.8"/>
+          <ellipse cx="100" cy="107" rx="2" ry="3" fill="#8BAABF" opacity="0.8"/>
+
+          <!-- Nariz -->
+          <path d="M88 91 L90 94 L92 91" fill="#C9889A" stroke="#8B2635" stroke-width="0.8"
+                stroke-linejoin="round"/>
+
+          <!-- Boca triste -->
+          <path d="M84 97 Q90 94 96 97" stroke="#8B2635" stroke-width="1.2"
+                stroke-linecap="round"/>
+
+          <!-- Bigotes izquierda -->
+          <line x1="55" y1="92" x2="75" y2="93" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="54" y1="96" x2="74" y2="96" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <!-- Bigotes derecha -->
+          <line x1="105" y1="93" x2="125" y2="92" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="106" y1="96" x2="126" y2="96" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+
+          <!-- Cola -->
+          <path d="M128 140 Q148 120 145 105 Q142 95 150 90"
+                stroke="#8B2635" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+          <!-- Patitas -->
+          <ellipse cx="72" cy="158" rx="12" ry="7" stroke="#8B2635" stroke-width="1.3" fill="none"/>
+          <ellipse cx="108" cy="158" rx="12" ry="7" stroke="#8B2635" stroke-width="1.3" fill="none"/>
+          <!-- Deditos izquierda -->
+          <line x1="64" y1="158" x2="64" y2="162" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="70" y1="160" x2="70" y2="164" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="76" y1="160" x2="76" y2="164" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <!-- Deditos derecha -->
+          <line x1="100" y1="160" x2="100" y2="164" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="106" y1="160" x2="106" y2="164" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+          <line x1="116" y1="158" x2="116" y2="162" stroke="#8B2635" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="body-text">¿Es broma?</p>
+      <p class="body-text accent-text">Te queda <em>una</em> oportunidad:</p>
+
+      <div class="choice-buttons single">
+        <button id="btn-yes-2" class="btn-circle btn-yes btn-large" aria-label="Sí, acepto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <p class="playful-text">jajajajaja 🥺</p>
+
+      <div class="card-ornament bottom"></div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────
+       PANTALLA 3 — FECHA Y HORA
+  ─────────────────────────────────────────────── -->
+  <div id="scene-datetime" class="scene card">
+    <div class="card-inner">
+      <div class="card-ornament top"></div>
+
+      <p class="subtitle-text">¡Qué alegría!</p>
+      <h2 class="script-title">Fecha y hora</h2>
+      <p class="body-text">Elige cuándo nos veremos.</p>
+
+      <!-- Selector de fecha -->
+      <div class="datetime-picker">
+        <div class="picker-field">
+          <label for="input-date" class="picker-label">
+            <!-- Ícono de calendario (line-art) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8B2635" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Fecha
+          </label>
+          <input type="date" id="input-date" class="picker-input" />
+        </div>
+
+        <div class="picker-field">
+          <label for="input-time" class="picker-label">
+            <!-- Ícono de reloj (line-art) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8B2635" stroke-width="1.5"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Hora
+          </label>
+          <input type="time" id="input-time" class="picker-input" />
+        </div>
+      </div>
+
+      <!-- Botón continuar -->
+      <div class="choice-buttons single">
+        <button id="btn-continue" class="btn-circle btn-primary" aria-label="Continuar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+      <p class="picker-hint">Selecciona ambos y continúa »</p>
+
+      <div class="card-ornament bottom"></div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────
+       PANTALLA 4 — CIERRE
+  ─────────────────────────────────────────────── -->
+  <div id="scene-close" class="scene card">
+    <div class="card-inner">
+      <div class="card-ornament top"></div>
+
+      <h2 class="script-title">Tu presencia ya<br/>es un regalo</h2>
+
+      <!-- Ilustración SVG: regalo con moño (line-art) -->
+      <div class="illustration" aria-hidden="true">
+        <svg id="svg-gift" viewBox="0 0 200 180" fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+          <!-- Caja del regalo -->
+          <rect x="30" y="80" width="140" height="90" rx="4"
+                stroke="#8B2635" stroke-width="1.5"/>
+
+          <!-- Tapa del regalo -->
+          <rect x="22" y="62" width="156" height="22" rx="4"
+                stroke="#8B2635" stroke-width="1.5"/>
+
+          <!-- Línea vertical central -->
+          <line x1="100" y1="62" x2="100" y2="170" stroke="#8B2635" stroke-width="1.5"/>
+          <!-- Línea horizontal en la tapa -->
+          <line x1="22" y1="73" x2="178" y2="73" stroke="#C9889A" stroke-width="0.8" stroke-dasharray="3 2"/>
+
+          <!-- Moño izquierdo -->
+          <path d="M100 62 C100 62 80 40 60 50 C45 58 60 70 100 62Z"
+                stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" fill="none"/>
+          <!-- Moño derecho -->
+          <path d="M100 62 C100 62 120 40 140 50 C155 58 140 70 100 62Z"
+                stroke="#8B2635" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" fill="none"/>
+          <!-- Nudo central del moño -->
+          <circle cx="100" cy="62" r="5" stroke="#8B2635" stroke-width="1.5" fill="none"/>
+
+          <!-- Cinta vertical en el cuerpo -->
+          <line x1="100" y1="67" x2="100" y2="170" stroke="#C9889A" stroke-width="1" stroke-dasharray="4 2"/>
+
+          <!-- Puntitos decorativos en la caja -->
+          <circle cx="60" cy="120" r="2" fill="#C9889A" opacity="0.6"/>
+          <circle cx="75" cy="140" r="1.5" fill="#C9889A" opacity="0.5"/>
+          <circle cx="50" cy="145" r="1.5" fill="#C9889A" opacity="0.4"/>
+          <circle cx="140" cy="120" r="2" fill="#C9889A" opacity="0.6"/>
+          <circle cx="125" cy="140" r="1.5" fill="#C9889A" opacity="0.5"/>
+          <circle cx="150" cy="148" r="1.5" fill="#C9889A" opacity="0.4"/>
+
+          <!-- Estrellitas alrededor -->
+          <path d="M20 55 L22 50 L24 55 L20 53 L24 53Z"
+                stroke="#C9889A" stroke-width="0.8" fill="none"/>
+          <path d="M170 48 L172 43 L174 48 L170 46 L174 46Z"
+                stroke="#C9889A" stroke-width="0.8" fill="none"/>
+          <path d="M25 90 L26 86 L27 90 L25 88 L27 88Z"
+                stroke="#C9889A" stroke-width="0.8" fill="none"/>
+        </svg>
+      </div>
+
+      <!-- ===== EDITA AQUÍ: mensaje de cierre ===== -->
+      <p class="body-text closing-text">¡Nos vemos!</p>
+      <!-- Fecha y hora confirmadas (se llena con JS) -->
+      <p id="confirmed-datetime" class="confirmed-dt"></p>
+
+      <!-- Botón de agregar al calendario -->
+      <button id="btn-calendar" class="btn-secondary" aria-label="Agregar al calendario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+          <line x1="12" y1="14" x2="12" y2="18"/>
+          <line x1="10" y1="16" x2="14" y2="16"/>
+        </svg>
+        Agregar al calendario
+      </button>
+
+      <div class="card-ornament bottom"></div>
+    </div>
+  </div>
+
+  <!-- Pétalos de fondo (decoración flotante) -->
+  <div class="petals-container" aria-hidden="true">
+    <div class="petal petal-1">✿</div>
+    <div class="petal petal-2">✾</div>
+    <div class="petal petal-3">✿</div>
+    <div class="petal petal-4">✾</div>
+    <div class="petal petal-5">✿</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
