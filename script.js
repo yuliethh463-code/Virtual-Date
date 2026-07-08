@@ -14,7 +14,7 @@
 ══════════════════════════════════════ */
 const CONFIG = {
   /** Nombre de la persona invitada */
-  nombre: 'Sofía',
+  nombre: 'Ana',
 
   /** Título del evento en el .ics (calendario) */
   tituloEvento: 'Nuestra cita especial 🌹',
